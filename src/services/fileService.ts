@@ -5,7 +5,7 @@ import defaultIcon from "../assets/defaultIcon.svg";
 import type { FileCardProps } from "../components/ui/types/FileCardProps";
 import { customFetch } from "./customFetch";
 
-const API_URL = 'httpS://localhost/files/';
+const API_URL = 'http://localhost:8000/files/';
 
 interface ApiFileResponse {
   file_id: number;
@@ -64,7 +64,7 @@ export const getFilesService = async (
 
   const data: FileListResponse = await response.json();
 
-  // 🔥 Agregar info de descargas por cada archivo
+  // Agregar info de descargas por cada archivo
   const enrichedFiles = await Promise.all(
     data.files.map(async (file) => {
       let downloadStats = { totalDownloads: 0, lastDownload: "-", userDownloadStats: [] };
@@ -306,7 +306,7 @@ export const protectDownloadPdfService = async (
   const formData = new FormData();
   formData.append('file', file);
 
-  const response = await customFetch('http://localhost:5000/files/protect-dw-pdf', {
+  const response = await customFetch('http://localhost:8000/pdf/protect-dw-pdf', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,

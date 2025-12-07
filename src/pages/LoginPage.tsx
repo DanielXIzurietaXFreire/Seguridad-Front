@@ -23,7 +23,7 @@ const LoginPage = () => {
     if (sessionToken) {
 
       setToken(sessionToken);
-      navigate("/gestion-archivos", { replace: true });
+      navigate("/documentos/elaboracion", { replace: true });
 
       // Limpiar la URL
       params.delete("session_token");
@@ -42,8 +42,14 @@ const handleLogin = async () => {
 
   setLoading(true);
   try {
-    await loginService(email, password, logout); // Si fue exitoso, no devuelve error, seguimos
-    toast.info("Correo de confirmación enviado, por favor revíselo");
+    const tokens = await loginService(email, password, logout);
+    if (tokens && tokens.access) {
+      setToken(tokens.access);
+      toast.success("Inicio de sesión exitoso");
+      navigate("/documentos/elaboracion", { replace: true });
+    } else {
+      throw new Error("No se recibieron tokens de autenticación");
+    }
   } catch (err: any) {
     toast.error(err.message || "Error al iniciar sesión");
   } finally {

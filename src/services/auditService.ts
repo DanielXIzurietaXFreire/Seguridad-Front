@@ -1,6 +1,6 @@
 import { customFetch } from "./customFetch";
 
-const API_URL = "http://localhost:5000/audit/";
+const API_URL = "http://localhost:8000/audit/";
 
 interface PermissionResponse {
   logs: string[];
@@ -47,7 +47,7 @@ interface LoginsResponse {
   }[];
 }
 
-// 📌 Get User Permissions
+// Get User Permissions
 export const getUserPermissionsService = async (
   userId: number,
   token: string,
@@ -66,7 +66,7 @@ export const getUserPermissionsService = async (
   return response.json();
 };
 
-// 📌 Get Active Sessions
+// Get Active Sessions
 export const getUserSessionsService = async (
   userId: number,
   token: string,
@@ -85,7 +85,7 @@ export const getUserSessionsService = async (
   return response.json();
 };
 
-// 📌 Get Uploaded Files
+// Get Uploaded Files
 export const getUserFilesService = async (
   userId: number,
   token: string,
@@ -104,7 +104,7 @@ export const getUserFilesService = async (
   return response.json();
 };
 
-// 📌 Get Login Attempts
+// Get Login Attempts
 export const getUserLoginAttemptsService = async (
   email: string,
   token: string,
@@ -123,7 +123,7 @@ export const getUserLoginAttemptsService = async (
   return response.json();
 };
 
-// 📥 Get User Download History
+// Get User Download History
 export const getUserDownloadsService = async (
   userId: number,
   token: string,
@@ -140,7 +140,7 @@ export const getUserDownloadsService = async (
     user_agent: string;
   }[];
 }> => {
-  const response = await customFetch(`http://localhost:5000/audit/downloads?user_id=${userId}`, {
+  const response = await customFetch(`http://localhost:8000/audit/downloads?user_id=${userId}`, {
     method: "GET",
     headers: { Authorization: `Bearer ${token}` },
   }, logout);

@@ -31,11 +31,11 @@ const UserDetailsModal: FC<UserDetailsModalProps> = ({
   } = useAuditData({ userId, email });
 
   const tabs = [
-    { id: 'sessions', label: 'Sesiones', icon: '🧭', count: activeSessions.length },
-    { id: 'files', label: 'Archivos', icon: '📂', count: uploadedFiles.length },
-    { id: 'attempts', label: 'Login', icon: '👤', count: loginAttempts.length },
-    { id: 'logs', label: 'Auditoría', icon: '📄', count: auditLogs.length },
-    { id: 'downloads', label: 'Descargas', icon: '⬇️', count: downloadHistory.length },
+    { id: 'sessions', label: 'Sesiones', icon: '', count: activeSessions.length },
+    { id: 'files', label: 'Archivos', icon: '', count: uploadedFiles.length },
+    { id: 'attempts', label: 'Login', icon: '', count: loginAttempts.length },
+    { id: 'logs', label: 'Auditoría', icon: '', count: auditLogs.length },
+    { id: 'downloads', label: 'Descargas', icon: '', count: downloadHistory.length },
   ];
 
   const renderTabContent = () => {
@@ -54,7 +54,7 @@ const UserDetailsModal: FC<UserDetailsModalProps> = ({
       return (
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
-            <div className="text-red-500 text-4xl mb-2">⚠️</div>
+            <div className="text-red-500 text-4xl mb-2">!</div>
             <p className="text-red-500 font-medium">Error al cargar datos</p>
             <p className="text-gray-600 text-sm mt-1">{error}</p>
             <button 
@@ -88,7 +88,7 @@ const UserDetailsModal: FC<UserDetailsModalProps> = ({
               </div>
             ) : (
               <div className="text-center py-12">
-                <div className="text-gray-400 text-4xl mb-2">🌐</div>
+                <div className="text-gray-400 text-4xl mb-2">-</div>
                 <p className="text-gray-500">No hay sesiones activas</p>
               </div>
             )}
@@ -102,7 +102,7 @@ const UserDetailsModal: FC<UserDetailsModalProps> = ({
               <div className="max-h-80 overflow-y-auto space-y-2">
                 {uploadedFiles.map((file, index) => (
                   <div key={index} className="bg-gray-50 rounded-lg p-3 border flex items-center">
-                    <div className="text-blue-600 mr-3">📄</div>
+                    <div className="text-blue-600 mr-3"></div>
                     <div className="flex-1">
                       <p className="font-medium text-gray-900 truncate">{file}</p>
                     </div>
@@ -111,7 +111,7 @@ const UserDetailsModal: FC<UserDetailsModalProps> = ({
               </div>
             ) : (
               <div className="text-center py-12">
-                <div className="text-gray-400 text-4xl mb-2">📁</div>
+                <div className="text-gray-400 text-4xl mb-2">-</div>
                 <p className="text-gray-500">No se han subido archivos</p>
               </div>
             )}
@@ -146,7 +146,7 @@ const UserDetailsModal: FC<UserDetailsModalProps> = ({
               </div>
             ) : (
               <div className="text-center py-12">
-                <div className="text-gray-400 text-4xl mb-2">🔐</div>
+                <div className="text-gray-400 text-4xl mb-2">-</div>
                 <p className="text-gray-500">No hay intentos de login registrados</p>
               </div>
             )}
@@ -182,7 +182,7 @@ const UserDetailsModal: FC<UserDetailsModalProps> = ({
                   </div>
                 ) : (
                   <div className="text-center py-8">
-                    <div className="text-gray-600 text-2xl mb-2">📝</div>
+                    <div className="text-gray-600 text-2xl mb-2">-</div>
                     <p className="text-gray-500">No hay logs disponibles</p>
                   </div>
                 )}
@@ -209,7 +209,7 @@ const UserDetailsModal: FC<UserDetailsModalProps> = ({
         </div>
       ) : (
         <div className="text-center py-12">
-          <div className="text-gray-400 text-4xl mb-2">⬇️</div>
+          <div className="text-gray-400 text-4xl mb-2">-</div>
           <p className="text-gray-500">No hay descargas registradas</p>
         </div>
       )}

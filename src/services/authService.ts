@@ -1,5 +1,5 @@
 
-const API_URL = 'httpS://localhost';
+const API_URL = 'http://localhost:8000';
 import { customFetch } from "./customFetch";
 export const loginService = async (email: string, password: string, logout?: () => void) => {
   const response = await customFetch(`${API_URL}/auth/two-factor/request-2fa`, {
@@ -13,7 +13,11 @@ export const loginService = async (email: string, password: string, logout?: () 
     throw new Error(errorData.error);
   }
 
-  return response.json();
+  const data = await response.json();
+  return {
+    access: data.access,
+    refresh: data.refresh
+  };
 };
 
 

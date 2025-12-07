@@ -4,7 +4,9 @@ export interface ButtonProps {
   /** Texto del botón */
   label: string;
   /** Función a ejecutar cuando se hace clic en el botón */
-  onClick: () => void;
+  onClick?: () => void;
+  /** Tipo de botón (button, submit, reset) */
+  type?: 'button' | 'submit' | 'reset';
   /** Variante visual del botón */
   variant?: 'primary' | 'secondary' | 'danger' | 'text' | 'success' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'outline';
   /** Tamaño del botón */

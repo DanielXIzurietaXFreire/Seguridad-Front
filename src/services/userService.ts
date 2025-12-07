@@ -1,4 +1,4 @@
-const API_URL = "httpS://localhost";
+const API_URL = "http://localhost:8000";
 import { customFetch } from "./customFetch";
 // Interfaces
 interface UpdateUserStatusParams {
@@ -87,7 +87,7 @@ export const getFilePermissionsByUsers = async (
   fileId: string,
   token: string
 ): Promise<FilePermissionResponse> => {
-  const response = await fetch(`httpS://localhost/files/${fileId}/permissions/users`, {
+  const response = await fetch(`http://localhost:8000/files/${fileId}/permissions`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,

@@ -105,7 +105,7 @@ const ConfiguracionArchivos = () => {
   const handleUploadFile = async (file: File) => {
 
     try {
-      // Paso 1️⃣ → proteger el PDF
+      // Paso 1: proteger el PDF
       const protectResult = await protectPdf(file);
 
       if (!protectResult) {
@@ -116,7 +116,7 @@ const ConfiguracionArchivos = () => {
       const { protectedBlob, pdfPassword, fileName, fileHash, signature } =
         protectResult;
 
-      // Paso 2️⃣ → subir el archivo protegido y cifrado
+      // Paso 2: subir el archivo protegido y cifrado
       const result = await uploadFile(
         protectedBlob,
         fileName,

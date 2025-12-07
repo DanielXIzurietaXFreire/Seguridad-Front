@@ -5,6 +5,7 @@ import { twMerge } from 'tailwind-merge';
 const Button: FC<ButtonProps> = ({
   label,
   onClick,
+  type = 'button',
   variant = 'primary',
   size = 'md',
   disabled = false,
@@ -63,7 +64,7 @@ const Button: FC<ButtonProps> = ({
       onClick={onClick}
       className={classes}
       disabled={disabled || loading}
-      type="button"
+      type={type}
     >
       {loading ? (
         <div className="flex items-center justify-center">

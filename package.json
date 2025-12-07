@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "obfuscate": "javascript-obfuscator ./src --output ./dist --config obfuscator-config.json"
+    "obfuscate": "javascript-obfuscator ./src --output ./dist --config obfuscator-config.json",
+    "generate-ssl": "node generate-ssl-cert.js",
+    "generate-ssl-fast": "node generate-ssl-cert-simple.js"
   },
   "dependencies": {
     "@react-pdf-viewer/core": "^3.12.0",
@@ -34,6 +36,7 @@
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
     "javascript-obfuscator": "^4.1.1",
+    "selfsigned": "^2.4.1",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.30.1",
     "vite": "^6.3.5"

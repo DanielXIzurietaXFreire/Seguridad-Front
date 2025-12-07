@@ -29,7 +29,7 @@ const ProfileMenu = () => {
   const handleProfileClick = () => {
     navigate("/perfil");
     setMenuOpen(false);
-  }
+  };
 
   // Función para alternar el menú
   const toggleMenu = () => setMenuOpen(!menuOpen);
@@ -124,7 +124,10 @@ const ProfileMenu = () => {
 
             {/* Configuración */}
             <button
-              onClick={() => console.log("Configuraciones")}
+              onClick={() => {
+                console.log("Configuraciones");
+                setMenuOpen(false);
+              }}
               className="flex items-center w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
             >
               <Settings

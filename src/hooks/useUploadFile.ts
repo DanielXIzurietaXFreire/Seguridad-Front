@@ -33,7 +33,7 @@ export const useUploadFile = () => {
     }
 
     try {
-      // 1️⃣ Aplicar cifrado AES al protectedBlob
+      // Paso 1: Aplicar cifrado AES al protectedBlob
       const protectedArrayBuffer = await protectedBlob.arrayBuffer();
       const protectedBytes = new Uint8Array(protectedArrayBuffer);
 
@@ -42,7 +42,7 @@ export const useUploadFile = () => {
         throw new Error(aesError || "Fallo en cifrado AES personalizado.");
       }
 
-      // 2️⃣ Construir File con el resultado cifrado (doblemente protegido)
+      // Paso 2: Construir File con el resultado cifrado (doblemente protegido)
       const encryptedBlob = new Blob([new Uint8Array(encryptedBytes)], {
         type: "application/pdf",
       });
@@ -50,7 +50,7 @@ export const useUploadFile = () => {
         type: "application/pdf",
       });
 
-      // 3️⃣ Subir al servidor usando los valores dados por el backend
+      // Paso 3: Subir al servidor usando los valores dados por el backend
       const { status, data } = await uploadFileService(
         encryptedFile,
         token,
@@ -60,7 +60,7 @@ export const useUploadFile = () => {
         pdfPassword
       );
 
-      // 4️⃣ Evaluar respuesta de forma robusta
+      // Paso 4: Evaluar respuesta de forma robusta
       if (status >= 200 && status < 300 && data?.success !== false) {
         return { success: true, data };
       } else {

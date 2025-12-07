@@ -18,7 +18,7 @@ export const useFiles = (
   const { token, logout, role } = useAuth();
   const { decrypt, error: errorAES } = useAES();
 
-  // 🎯 Función modular para descargar o visualizar archivos
+  // Función modular para descargar o visualizar archivos
   const handleFileAction = async (
     file: FileCardProps,
     action: "download" | "view"
@@ -53,13 +53,13 @@ export const useFiles = (
       if (!decryptedBytes)
         throw new Error(errorAES || "Error al descifrar el archivo.");
 
-      // 🎯 Creamos nuevo blob descifrado
+      // Creamos nuevo blob descifrado
       const decryptedBlob = new Blob([new Uint8Array(decryptedBytes)], {
         type: mimeType,
       });
 
       if (action === "download") {
-        // 1️⃣ Descargar el archivo directamente (el backend ya le quitó la capa AES y ya envió el pdf_password)
+        // Descargar el archivo directamente (el backend ya le quitó la capa AES y ya envió el pdf_password)
         const url = window.URL.createObjectURL(decryptedBlob);
         const link = document.createElement("a");
         link.href = url;
@@ -77,7 +77,7 @@ export const useFiles = (
     }
   };
 
-  // 🎯 Función para obtener los archivos y generar sus acciones
+  // Función para obtener los archivos y generar sus acciones
   const fetchFiles = async () => {
     if (!token) {
       setError("No hay sesión activa.");

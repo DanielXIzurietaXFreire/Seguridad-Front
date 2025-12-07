@@ -8,9 +8,17 @@ import { useAES } from "../../hooks/useAES";
 
 interface GenericUploadFileModalProps extends UploadFileModalProps {
   onUpload: (file: File) => Promise<void>;
+  accept?: string;
+  title?: string;
 }
 
-const UploadFileModal: FC<GenericUploadFileModalProps> = ({ isOpen, onClose, onUpload }) => {
+const UploadFileModal: FC<GenericUploadFileModalProps> = ({ 
+  isOpen, 
+  onClose, 
+  onUpload, 
+  accept = "*/*",
+  title = "Subir nuevo archivo"
+}) => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,12 +50,12 @@ const UploadFileModal: FC<GenericUploadFileModalProps> = ({ isOpen, onClose, onU
       // Cifra los datos (Uint8Array)
       //const encryptedData1 = await encrypt(data);
 
-      // 🔸 Mostrar el texto cifrado en HEX (legible)
+      // Mostrar el texto cifrado en HEX (legible)
       //const hexString = Array.from(encryptedData1 || new Uint8Array()).map((b) => b.toString(16).padStart(2, "0")).join("");
       //toast.success("Texto cifrado (hex): " + hexString);
       //console.log("Texto cifrado (hex):", hexString);
 
-      // 🔸 Si quieres mostrar en Base64 también (opcional)
+      // Si quieres mostrar en Base64 también (opcional)
       //const base64String = btoa(
         //String.fromCharCode(...(encryptedData1 || new Uint8Array()))
       //);
@@ -82,7 +90,7 @@ const UploadFileModal: FC<GenericUploadFileModalProps> = ({ isOpen, onClose, onU
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Subir nuevo archivo"
+      title={title}
       footer={
         <>
           <Button
@@ -133,6 +141,7 @@ const UploadFileModal: FC<GenericUploadFileModalProps> = ({ isOpen, onClose, onU
                       id="file-upload"
                       name="file-upload"
                       type="file"
+                      accept={accept}
                       className="sr-only"
                       onChange={handleFileChange}
                       required

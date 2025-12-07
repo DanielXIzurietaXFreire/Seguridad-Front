@@ -82,7 +82,7 @@ const SuperAdmin = () => {
               loginCount={"0"}
               lastDownload={user.last_download ?? "-"}
               avatarUrl={undefined}
-              // ✅ Actualiza solo el usuario afectado
+              // Actualiza solo el usuario afectado
               onPermissionsChange={({ state }) => {
                 setUsers((prev) =>
                   prev.map((u) =>

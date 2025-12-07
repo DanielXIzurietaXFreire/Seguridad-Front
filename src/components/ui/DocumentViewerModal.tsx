@@ -197,6 +197,17 @@ useEffect(() => {
                 }}
               />
             </div>
+          ) : mimeType === "text/html" ? (
+            <iframe
+              src={fileUrl}
+              className="w-full h-full border-0"
+              title={fileName}
+              style={{
+                userSelect: "none",
+                WebkitUserSelect: "none",
+                pointerEvents: "auto",
+              }}
+            />
           ) : (
             <div className="flex flex-col items-center justify-center h-full animate-pulse no-print">
               <svg

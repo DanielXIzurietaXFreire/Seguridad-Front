@@ -9,7 +9,7 @@ export const useFileActionsAudit = () => {
   const [error, setError] = useState<string | null>(null);
   const { token, logout } = useAuth();
 
-  const fetchFileActionsAudit = async () => { // ✅ fileId opcional
+  const fetchFileActionsAudit = async () => { // fileId opcional
     if (!token) {
       setError('No hay sesión activa.');
       return;

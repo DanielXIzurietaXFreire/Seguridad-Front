@@ -10,5 +10,5 @@ export const PrivateRoute = () => {
 // Protege las rutas públicas
 export const PublicRoute = () => {
   const { isAuthenticated } = useAuth();
-  return !isAuthenticated ? <Outlet /> : <Navigate to="/gestion-archivos" replace />;
+  return !isAuthenticated ? <Outlet /> : <Navigate to="/documentos/elaboracion" replace />;
 };

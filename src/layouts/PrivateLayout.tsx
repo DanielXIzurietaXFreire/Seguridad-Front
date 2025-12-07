@@ -1,25 +1,12 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Sidebar from "../components/ui/Sidebar";
 import Navbar from "../components/ui/Navbar";
 
-const rutasConSidebar = [
-  "/gestion-archivos",
-  "/usuarios-permitidos",
-  "/configuracion-archivos",
-  "/perfil",
-  "/verificacion-firma",
-];
-
 const PrivateLayout = () => {
-  const location = useLocation();
-  const mostrarSidebar = rutasConSidebar.some((ruta) =>
-    location.pathname.startsWith(ruta)
-  );
-
   return (
     <div className="flex h-screen">
-      {mostrarSidebar && <Sidebar />}
-      <div className={`${mostrarSidebar ? "flex-1" : "w-full"} flex flex-col`}>
+      <Sidebar />
+      <div className="flex-1 flex flex-col">
         {/* Navbar en la parte superior */}
         <Navbar />
         <main

@@ -8,22 +8,22 @@ import {
 import type { ReactNode } from "react";
 import { useAuth } from "./Context/AuthContext";
 import PrivateLayout from "./layouts/PrivateLayout";
-import GestionArchivos from "./pages/GestionArchivos";
-import ConfiguracionArchivos from "./pages/ConfiguracionArchivos";
-import SuperAdmin from "./pages/SuperAdmin";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Roles } from "./constants/roles";
 import UserProfilePage from "./pages/UserPage";
-import VerifySignaturePage from "./pages/VerifySignaturePage";
+import DocumentosEnElaboracion from "./pages/DocumentosEnElaboracion";
+import DocumentosEnviados from "./pages/DocumentosEnviados";
+import DocumentosRecibidos from "./pages/DocumentosRecibidos";
+import DocumentosNoEnviados from "./pages/DocumentosNoEnviados";
+import EnviarDocumento from "./pages/EnviarDocumento";
 
 // Rutas públicas (para usuarios no autenticados)
 const PublicRoute = ({ children }: { children: ReactNode }) => {
   const { token } = useAuth();
-  return token ? <Navigate to="/gestion-archivos" replace /> : <>{children}</>;
+  return token ? <Navigate to="/documentos/elaboracion" replace /> : <>{children}</>;
 };
 
 // Rutas privadas (requieren autenticación)
@@ -32,12 +32,6 @@ const ProtectedRoute = () => {
   return token ? <Outlet /> : <Navigate to="/" replace />;
 };
 
-// Rutas protegidas por rol
-const RoleProtectedRoute = ({ allowedRoles }: { allowedRoles: string[] }) => {
-  const { token, role } = useAuth();
-  if (!token) return <Navigate to="/" replace />;
-  return role && allowedRoles.includes(role) ? <Outlet /> : <Navigate to="/gestion-archivos" replace />;
-};
 
 const AppRoutes = () => (
   <Routes>
@@ -50,19 +44,14 @@ const AppRoutes = () => (
     <Route element={<ProtectedRoute />}>
       {/* Layout privado para rutas autenticadas */}
       <Route element={<PrivateLayout />}>
-        <Route path="/gestion-archivos" element={<GestionArchivos />} />
-        <Route path="/verificacion-firma" element={<VerifySignaturePage/>} />
-        <Route path="/configuracion-archivos" element={<ConfiguracionArchivos />} />
         <Route path="/perfil" element={<UserProfilePage />} />
         
-
-        {/* Rutas anidadas para el layout privado */}
-        {/* Rutas protegidas por rol */}
-
-        {/* Ruta solo para ADMIN */}
-        <Route element={<RoleProtectedRoute allowedRoles={[Roles.ADMIN]} />}>
-          <Route path="/usuarios-permitidos" element={<SuperAdmin />} />
-        </Route>
+        {/* Rutas de Documentos */}
+        <Route path="/documentos/elaboracion" element={<DocumentosEnElaboracion />} />
+        <Route path="/documentos/enviados" element={<DocumentosEnviados />} />
+        <Route path="/documentos/recibidos" element={<DocumentosRecibidos />} />
+        <Route path="/documentos/no-enviados" element={<DocumentosNoEnviados />} />
+        <Route path="/documentos/enviar" element={<EnviarDocumento />} />
       </Route>
     </Route>
 

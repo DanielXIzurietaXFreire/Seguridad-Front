@@ -26,10 +26,10 @@ export const useProtectPdf = () => {
     setError(null);
 
     try {
-      // Paso 1️⃣ → proteger PDF (enviar a /files/protect-dw-pdf)
+      // Paso 1: proteger PDF (enviar a /files/protect-dw-pdf)
       const { protected_pdf, pdf_password, file_name, file_hash, signature } = await protectDownloadPdfService(file, token, logout);
 
-      // Paso 2️⃣ → reconstruir Blob desde base64
+      // Paso 2: reconstruir Blob desde base64
       const byteCharacters = atob(protected_pdf);
       const byteNumbers = Array.from(byteCharacters, (c) => c.charCodeAt(0));
       const byteArray = new Uint8Array(byteNumbers);

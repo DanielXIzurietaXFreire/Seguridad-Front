@@ -10,7 +10,7 @@ const RoleProtectedRoute = ({ allowedRoles }: RoleProtectedRouteProps) => {
 
   if (!token) return <Navigate to="/" replace />;
   if (role && allowedRoles.includes(role)) return <Outlet />;
-  return <Navigate to="/gestion-archivos" replace />;
+  return <Navigate to="/documentos/elaboracion" replace />;
 };
 
 export default RoleProtectedRoute;

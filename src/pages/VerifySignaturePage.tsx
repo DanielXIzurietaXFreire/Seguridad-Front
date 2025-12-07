@@ -15,7 +15,7 @@ const VerificarFirmaPage = () => {
     try {
       setIsUploadModalOpen(false);
 
-      // 🔄 Ejecutar verificación automática al subir archivo
+      // Ejecutar verificación automática al subir archivo
       if (!token) {
         toast.error("No se encontró el token de autenticación.");
         return;
@@ -23,9 +23,9 @@ const VerificarFirmaPage = () => {
       const result = await verifySignatureService(file, token);
 
       if (result.valid) {
-        toast.success("✔ Firma válida: " + result.message);
+        toast.success("Firma válida: " + result.message);
       } else {
-        toast.error("✘ Firma inválida: " + (result.error || "Error desconocido"));
+        toast.error("Firma inválida: " + (result.error || "Error desconocido"));
       }
     } catch (err) {
       console.error("Error al verificar la firma:", err);

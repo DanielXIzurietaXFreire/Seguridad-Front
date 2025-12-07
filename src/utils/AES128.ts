@@ -1,6 +1,6 @@
 type Word = number[];
 type State = Word[];
-const keyAES = import.meta.env.VITE_AES_WORD;
+const keyAES = import.meta.env.VITE_AES_WORD || "grupo4jdsa";
 
 
 class AES128 {
@@ -192,7 +192,10 @@ private static invMixColumns(state: State): State {
     return data.slice(0, data.length - padLen);
   }
 
-  private static normalizeKey(key: string): number[] {
+  private static normalizeKey(key: string | undefined): number[] {
+    if (!key) {
+      key = "grupo4jdsa";
+    }
     return key
       .padEnd(16, "\0")
       .slice(0, 16)
@@ -201,8 +204,8 @@ private static invMixColumns(state: State): State {
   }
 
 public static encrypt(data: Uint8Array): Uint8Array {
-  // Clave leída desde .env
-  const key = keyAES;
+  // Clave leída desde .env o valor por defecto
+  const key = keyAES || "grupo4jdsa";
   const keyBytes = AES128.normalizeKey(key); // Normaliza la clave a 16 bytes
   const paddedData = AES128.pad(data); // Aplica padding PKCS#7
   const result = new Uint8Array(paddedData.length);
@@ -235,7 +238,7 @@ public static encrypt(data: Uint8Array): Uint8Array {
 
 public static decrypt(data: Uint8Array): Uint8Array {
   try {
-    const key = keyAES;
+    const key = keyAES || "grupo4jdsa";
     const keyBytes = AES128.normalizeKey(key); // Clave fija de 16 bytes
     const result = new Uint8Array(data.length);
 
@@ -243,20 +246,20 @@ public static decrypt(data: Uint8Array): Uint8Array {
       let state = AES128.bytesToState(data.slice(i, i + 16));
 
       // AddRoundKey inicial (última clave)
-      state = AES128.addRoundKey(state, keyBytes); // 🔑 Usamos la misma clave
+      state = AES128.addRoundKey(state, keyBytes); // Usamos la misma clave
 
       // Rondas 9 a 1
       for (let round = 9; round > 0; round--) {
         state = AES128.invShiftRows(state);
         state = AES128.invSubBytes(state);
-        state = AES128.addRoundKey(state, keyBytes); // 🔑 Mismo XOR en todas las rondas
+        state = AES128.addRoundKey(state, keyBytes); // Mismo XOR en todas las rondas
         state = AES128.invMixColumns(state);
       }
 
       // Última ronda
       state = AES128.invShiftRows(state);
       state = AES128.invSubBytes(state);
-      state = AES128.addRoundKey(state, keyBytes); // 🔑 Mismo XOR final
+      state = AES128.addRoundKey(state, keyBytes); // Mismo XOR final
 
       result.set(AES128.stateToBytes(state), i);
     }
